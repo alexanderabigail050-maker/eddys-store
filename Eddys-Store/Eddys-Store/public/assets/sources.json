@@ -1,0 +1,207 @@
+[
+  {
+    "id": "tee",
+    "sampleProductName": "Everyday Oversized Tee",
+    "url": "https://cdn.shopify.com/s/files/1/2998/8880/files/men-suvinplatinum-smooth-big-tshirt-white-CLK60055.jpg?v=1714549970",
+    "sourceUrl": "https://crossclothet.jp/pages/renewal-suvin-platinum-big-tshirt-lp",
+    "sourceTitle": "SUVIN PLATINUM Big T-shirt",
+    "provider": "+CLOTHET",
+    "alt": "White oversized short-sleeve crew-neck T-shirt photographed on a plain background",
+    "keywords": [
+      "white",
+      "oversized",
+      "crew neck",
+      "t-shirt"
+    ],
+    "kind": "sample-style-reference",
+    "retrievedDate": "2026-11-19"
+  },
+  {
+    "id": "shirt",
+    "sampleProductName": "Weekend Camp Shirt",
+    "url": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/436524/item/goods_57_436524.jpg",
+    "sourceUrl": "https://www.uniqlo.com/jp/ja/stylingbook/stylehint/879320",
+    "sourceTitle": "Olive Green Camp Collar Shirt",
+    "provider": "Uniqlo",
+    "alt": "Olive green short-sleeve camp collar button-up shirt",
+    "keywords": [
+      "olive",
+      "camp collar",
+      "short sleeve",
+      "shirt"
+    ],
+    "kind": "sample-style-reference",
+    "retrievedDate": "2026-11-19"
+  },
+  {
+    "id": "cargo",
+    "sampleProductName": "Utility Cargo Trousers",
+    "url": "https://digitalcontent.api.tesco.com/v2/media/ghs/3c9c815a-d7bc-47ae-b275-b9b55b5144f8/907-8882_C_05_1364559765.jpeg?h=1200&w=960",
+    "sourceUrl": "https://www.tesco.com/shop/en-GB/products/321636886",
+    "sourceTitle": "F&F Pure Cotton Straight Leg Cargo Trousers in Stone",
+    "provider": "Tesco F&F",
+    "alt": "Stone coloured straight-leg cargo trousers with side pockets",
+    "keywords": [
+      "stone",
+      "cargo",
+      "straight leg",
+      "trousers"
+    ],
+    "kind": "sample-style-reference",
+    "retrievedDate": "2026-11-19"
+  },
+  {
+    "id": "hoodie",
+    "sampleProductName": "After Hours Hoodie",
+    "url": "https://cdn.ecommercedns.uk/files/0/247160/1/38452331/jh001-forestgreen-front.jpg",
+    "sourceUrl": "https://www.dogeria.co.uk/plain-forest-green-pullover-hoodie",
+    "sourceTitle": "Plain Forest Green Pullover Hoodie",
+    "provider": "Dogeria",
+    "alt": "Plain forest green pullover hoodie with a front kangaroo pocket",
+    "keywords": [
+      "forest green",
+      "pullover",
+      "hoodie"
+    ],
+    "kind": "sample-style-reference",
+    "retrievedDate": "2026-11-19"
+  },
+  {
+    "id": "court",
+    "sampleProductName": "Greenline Court Sneakers",
+    "url": "https://www.shoesforcrews.com/shared-imgs/productimages/US_en/42384/0000-800.jpg",
+    "sourceUrl": "https://www.shoesforcrews.com/product/42384-greer",
+    "sourceTitle": "Greer — Green & White Old-School Court Shoes",
+    "provider": "Shoes For Crews",
+    "alt": "White and green low-top court-inspired lace-up sneakers",
+    "keywords": [
+      "white",
+      "green",
+      "court",
+      "low top",
+      "sneakers"
+    ],
+    "kind": "sample-style-reference",
+    "retrievedDate": "2026-11-19"
+  },
+  {
+    "id": "runner",
+    "sampleProductName": "City Suede Sneakers",
+    "url": "https://kream-phinf.pstatic.net/MjAyMTA4MDlfMjAx/MDAxNjI4NDkwNjUxMTE3.9YN1295oVdpPNoJir7RmHyPuHyTqVqniy5RybLviJOQg.c4D9GwuB9Tcxva1WH714LIpQ576fEIxUWHb6vjXyoLwg.PNG/a_02e3744ea00e42b883825947f90379a9.png?type=m",
+    "sourceUrl": "https://kream.co.kr/products/147422",
+    "sourceTitle": "Common Projects Original Achilles Low Suede Tan",
+    "provider": "KREAM",
+    "alt": "Tan suede low-top casual lace-up sneakers with a light sole",
+    "keywords": [
+      "tan",
+      "suede",
+      "low top",
+      "casual",
+      "sneakers"
+    ],
+    "kind": "sample-style-reference",
+    "retrievedDate": "2026-11-19"
+  },
+  {
+    "id": "retro",
+    "sampleProductName": "Retro Everyday Sneakers",
+    "url": "https://cdn.laredoute.com/cdn-cgi/image/width%3D900%2Cheight%3D900%2Cfit%3Dpad%2Cdpr%3D1/products/2/d/a/2da30cfa768c117be86318a40fb6aa3e.jpg",
+    "sourceUrl": "https://www.laredoute.co.uk/ppdp/prod-350153661.aspx",
+    "sourceTitle": "Chuck Taylor All Star Core Canvas Ox Trainers, Red — Converse",
+    "provider": "La Redoute",
+    "alt": "Red low-top canvas lace-up sneakers with white rubber toe caps and soles",
+    "keywords": [
+      "red",
+      "canvas",
+      "low top",
+      "sneakers"
+    ],
+    "kind": "sample-style-reference",
+    "retrievedDate": "2026-11-19"
+  },
+  {
+    "id": "slides",
+    "sampleProductName": "Off-Duty Slides",
+    "url": "https://f.fcdn.app/imgs/199604/www.inbox.com.pe/inbope/d4a0/original/catalogo/HA4147258_1175_1/2000-2000/sandalias-havaianas-slide-classic-unisex-negro-negro.jpg",
+    "sourceUrl": "https://www.inbox.com.pe/catalogo/sandalias-havaianas-slide-classic-unisex_HA4147258_1175",
+    "sourceTitle": "Sandalias Havaianas Slide Classic Unisex",
+    "provider": "Inbox",
+    "alt": "Black unisex slide sandal with a single wide strap",
+    "keywords": [
+      "black",
+      "unisex",
+      "slides",
+      "sandals"
+    ],
+    "kind": "sample-style-reference",
+    "retrievedDate": "2026-11-19"
+  },
+  {
+    "id": "backpack",
+    "sampleProductName": "Daily Carry Backpack",
+    "url": "https://www.awaytravel.com/cdn/shop/files/PDP_Featherlight_Backpack_Large_Olive_02.jpg?v=1754314357",
+    "sourceUrl": "https://www.awaytravel.com/en-gb/products/featherlight-backpack-large-olive-green",
+    "sourceTitle": "Olive Green Large Lightweight Backpack for Travel",
+    "provider": "Away",
+    "alt": "Olive green backpack with a front zip compartment and adjustable shoulder straps",
+    "keywords": [
+      "olive",
+      "green",
+      "backpack",
+      "adjustable"
+    ],
+    "kind": "sample-style-reference",
+    "retrievedDate": "2026-11-19"
+  },
+  {
+    "id": "cap",
+    "sampleProductName": "Signature Everyday Cap",
+    "url": "https://online.ramo.com.au/persistent/catalogue_images/products/c001hy_1.jpg",
+    "sourceUrl": "https://online.ramo.com.au/shop/?product_not_found=1",
+    "sourceTitle": "Featured Products — RAMO Clothing Co.",
+    "provider": "RAMO Clothing Co.",
+    "alt": "Neutral beige baseball cap with a curved brim and stitched panels on a white background",
+    "keywords": [
+      "beige",
+      "baseball cap",
+      "curved brim",
+      "neutral"
+    ],
+    "kind": "sample-style-reference",
+    "retrievedDate": "2026-11-19"
+  },
+  {
+    "id": "sunglasses",
+    "sampleProductName": "Weekend Sunglasses",
+    "url": "https://www.blackiceaustralia.com.au/cdn/shop/products/SBLRE-5842-0001-0001_1024x1024.jpg?v=1600004738",
+    "sourceUrl": "https://www.blackiceaustralia.com.au/products/retro-5842-black",
+    "sourceTitle": "Retro Wayfarer Style Sunglasses — Black Ice",
+    "provider": "Black Ice",
+    "alt": "Glossy black wayfarer sunglasses with dark lenses and small silver rivets",
+    "keywords": [
+      "black",
+      "wayfarer",
+      "sunglasses",
+      "classic"
+    ],
+    "kind": "sample-style-reference",
+    "retrievedDate": "2026-11-19"
+  },
+  {
+    "id": "crossbody",
+    "sampleProductName": "Go-Anywhere Crossbody",
+    "url": "https://bagstogo.com.au/cdn/shop/files/RVSB-002Tan-600x600.jpg?v=1770287358",
+    "sourceUrl": "https://bagstogo.com.au/products/verona-rvsb-002-unisex-leather-side-bag-tan",
+    "sourceTitle": "Verona RVSB-002 Unisex Leather Side Bag — Tan",
+    "provider": "Bags To Go",
+    "alt": "Tan unisex side bag with a front zip pocket and adjustable shoulder strap",
+    "keywords": [
+      "tan",
+      "unisex",
+      "crossbody",
+      "side bag"
+    ],
+    "kind": "sample-style-reference",
+    "retrievedDate": "2026-11-19"
+  }
+]
