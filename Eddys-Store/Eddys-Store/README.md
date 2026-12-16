@@ -1,49 +1,17 @@
 # Kalikali Fits
 
-The complete sample store for Kalikali Fits, Kariakoo, Dar es Salaam. It includes 32 styles including five colours of Loro Piana Body T-shirts, a lookbook photo, a black, white and red theme, product search and filters, saved finds, a shopping bag, demo checkout, and the Kali shopping assistant.
+The production store runs on Vercel. Deploy the full project, including `api/` and `worker/`. The static development server previews the design and assistant only.
 
-All products, prices, sizes, delivery choices and orders are samples. The store does not collect payments or send real orders. The bag and saved finds stay in the shopper’s browser.
+## Setup
 
-## Run the downloaded project
+Use Node 22 or later. Run `npm ci`, `npm run check` and `npm run build`. Use `vercel dev` with separate test credentials and private test storage for checkout testing. Keep `KALIKALI_OWNER`, `BLOB_READ_WRITE_TOKEN` and `OPENAI_API_KEY` on the server. OpenAI powers free-form shopping advice. Budget shortcuts use catalogue arithmetic.
 
-1. Extract the ZIP into a folder.
-2. Install Node.js 22 or newer if it is not already installed.
-3. Open a terminal in the extracted project folder and run:
+## Orders
 
-```sh
-npm run dev
-```
+The owner signs in at /owner.html. Orders appear newest update first. Refresh to check for new ones. A WhatsApp order is recorded before the shopper opens WhatsApp. It does not prove that a message was delivered. Contact the customer to confirm the items and timing. Customers pay at free Kariakoo pickup or on delivery in Dar es Salaam for TSh 5,000. Record payment only after receiving money. The dashboard records refunds manually and never transfers funds.
 
-Open `http://localhost:5173` in your browser. No dependency installation is needed. Use the development server instead of opening the HTML file directly so the asset paths and assistant route work correctly.
+Each order uses one private Vercel Blob under orders/. The stored snapshot includes contact and delivery details, item prices and status. ETag checks protect edits. Receipt links are confidential and show current payment status. Shoppers can reopen them from My receipts on the same browser, then print or save as PDF. Keep these links and order data private.
 
-To validate or build:
+## Catalogue
 
-```sh
-npm run check
-npm run build
-```
-
-The build creates a dependency-free Cloudflare Worker at `dist/server/index.js`, with the storefront assets embedded. Vercel uses the original `public/` assets and the included server API adapter.
-
-## Connect Kali to your OpenAI account
-
-Kali works immediately in clearly labelled sample mode. For live AI replies, copy `.env.example` to a local `.env` file and add your own key:
-
-```text
-OPENAI_API_KEY=your-own-api-key
-OPENAI_MODEL=gpt-4.1-mini
-```
-
-Restart `npm run dev` after changing the local file. For hosting, set the same variables in the project’s server environment settings, mark the API key as a secret, and redeploy. Live replies require an API account with model access and available quota. You can change `OPENAI_MODEL` to a model available to your account.
-
-The key is read only on the server by `/api/eddy`, which calls the OpenAI Responses API. Never put a key in `public/`, frontend code, chat messages, or a Git commit. The included ignore rules exclude local environment files. `GET /api/eddy` reports whether live AI is configured without exposing the key.
-
-## Deploy on Vercel
-
-Deploy the complete extracted project folder, including `api/`, `worker/`, `scripts/`, `public/`, `package.json` and `vercel.json`. You can import a Git repository containing these files or deploy from the folder with the Vercel CLI.
-
-The supplied `vercel.json` selects no frontend framework, runs `npm run build`, and serves `public/`. `api/eddy.mjs` is the included server adapter for the assistant. Add `OPENAI_API_KEY` in Vercel’s project environment settings and redeploy when you want live AI. Deploying only `public/` gives you the sample storefront but does not include the server API needed for live AI.
-
-## Owner dashboard
-
-Open /owner.html on Vercel. Set KALIKALI_OWNER as a sensitive production variable and connect private Blob storage with BLOB_READ_WRITE_TOKEN. The owner page adds, edits and removes products across categories. Each has a unit, price, sizes, colour and either an uploaded photo or an HTTPS image link. Web-optimised photos have online sources in public/catalog.js. The initial catalogue is replaced by the saved catalogue in catalog-v2.json after the first owner edit. Anonymous activity counts cover visits per tab session, product views, adds to bag and demo checkouts. No payments are processed.
+Manage products, prices, sizes, colours and photos in the owner dashboard. The initial catalogue is in public/catalog.js. Owner edits save the catalogue to catalog-v2.json in private Blob storage. The checkout server checks the live catalogue before accepting an order.

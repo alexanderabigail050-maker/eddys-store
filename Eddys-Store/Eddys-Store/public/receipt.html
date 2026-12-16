@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Order receipt | Kalikali Fits</title><link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}body{background:#f5f4f2;color:#171717;margin:0;font:15px/1.55 Arial,sans-serif}main,footer,nav{max-width:730px;margin:24px auto;padding:0 16px}article{background:white;padding:clamp(18px,5vw,48px);border-top:6px solid #ae1226}header,.line,nav{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}strong{font:26px Georgia,serif}em{color:#ae1226;font-style:normal}h1{font:32px Georgia;margin-bottom:0}h2{font-size:12px;letter-spacing:.13em;text-transform:uppercase;margin:20px 0 6px}p{margin:4px 0;overflow-wrap:anywhere}small,footer{color:#595959}section{margin:24px 0;border-block:1px solid #bbb;padding:10px 0}.item{padding:10px 0;break-inside:avoid}#total{font-weight:bold;font-size:19px;border-top:1px solid #ddd;margin:12px 0;padding:12px 0}button,nav a{border:0;background:#171717;color:white;font:inherit;text-decoration:none;padding:11px 15px;border-radius:5px;cursor:pointer}#wa{background:#14613c}a{color:inherit}footer{font-size:13px}#flags{color:#a10c23;font-weight:bold}nav{justify-content:flex-start}
+@media print{body{background:white;font-size:12px}nav,footer{display:none}main,article{padding:0;margin:0}header{padding-top:14px}.line{break-inside:avoid}section{break-inside:auto}}
+</style></head><body>
+<main><p id="message" role="status">Loading order…</p>
+<article id="paper" hidden>
+<header><strong>KALIKALI <em>FITS</em></strong><b id="ref"></b></header>
+<p>Kariakoo, Dar es Salaam · +255 744 141 456</p>
+<h1 id="heading"></h1><p id="date"></p><p id="flags"></p>
+<h2>Customer</h2><p id="customer"></p><p id="address"></p>
+<section id="lines"></section>
+<div class="line">Subtotal <span id="subtotal"></span></div>
+<div class="line">Delivery <span id="fee"></span></div>
+<div class="line" id="total">Order total <span id="amount"></span></div>
+<div class="line">Balance due <b id="due"></b></div>
+<p id="note"></p><p id="paid"></p>
+</article></main>
+<nav><button id="print" hidden>Print / Save PDF</button><a id="wa" hidden rel="noreferrer" target="_blank">Send to WhatsApp</a><a href="/">Return to shop</a></nav>
+<footer>Keep this private receipt link to check your order and payment status. Anyone with the link can see your details.</footer>
+<script src="/commerce.js"></script><script src="/receipt.js"></script></body></html>

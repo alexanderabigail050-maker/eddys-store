@@ -1,3 +1,4 @@
+import {handleOrder} from '../worker/orders.mjs';
 import {put,get,list} from '@vercel/blob';
 import {createHmac, timingSafeEqual, randomUUID} from 'node:crypto';
 const key=process.env.KALIKALI_OWNER;
@@ -36,8 +37,9 @@ export default async function handler(req,res){
  if(req.method==='GET')return send(200,{items:await catalog()});
  if(req.method!=='POST'||!req.headers['content-type']?.startsWith('application/json')||(req.headers.origin&&req.headers.origin!=='https://'+req.headers.host))return send(403,{});
  const {action,password,event,id,items}=req.body||{};
+ if(action==='place'||action==='receipt')return await handleOrder(req,send,catalog);
  if(action==='track'){
-  if(!['visit','view','bag','checkout'].includes(event)||!validId(id)||id==='constructor')return send(400,{});
+  if(!['visit','view','bag'].includes(event)||!validId(id)||id==='constructor')return send(400,{});
   await put('activity/'+day(Date.now())+'/'+event+'/'+id+'/'+randomUUID()+'.txt','1',{access:'private',ttlDays:31});
   return send(200,{ok:true});
  }
@@ -59,6 +61,7 @@ export default async function handler(req,res){
  }
  const [,exp,mac]=req.headers.cookie?.match(/(?:^|; )__Host-kf=(\d+)\.([a-f0-9]{64})/)||[];
  if(!(Number(exp)>Date.now())||!timingSafeEqual(Buffer.from(mac),Buffer.from(sign(exp))))return send(401,{});
+ if(action==='orders'||action==='updateOrder')return await handleOrder(req,send,catalog);
  if(action==='stats')return send(200,{days:await stats(),items:await catalog()});
 
  if(action==='upload'){
@@ -91,5 +94,5 @@ export default async function handler(req,res){
  }
  await put(file,JSON.stringify(clean),{access:'private',allowOverwrite:true,contentType:'application/json'});
  return send(200,{items:clean});
- }catch(err){console.error('Store request failed',err.name,err.message?.slice(0,120));return send(503,{error:'Storage unavailable'})}
+ }catch(err){console.error('Store request failed',err.name);return send(503,{error:'Storage unavailable'})}
 }

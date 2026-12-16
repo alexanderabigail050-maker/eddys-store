@@ -1,4 +1,4 @@
-window.KALIKALI_PRODUCTS = [
+globalThis.KALIKALI_PRODUCTS = [
   {
     "id": "body-cream",
     "name": "Loro Piana Body T-shirts",
