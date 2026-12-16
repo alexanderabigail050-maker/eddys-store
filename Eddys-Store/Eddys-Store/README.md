@@ -1,6 +1,6 @@
-# Eddy’s Store
+# Kalikali Fits
 
-The complete sample store for Eddy’s Store, Kariakoo, Dar es Salaam. It includes 12 unisex products in Clothing, Footwear and Accessories, Eddy’s photo, a green theme, product search and filters, saved finds, a shopping bag, demo checkout, and Eddy’s shopping assistant.
+The complete sample store for Kalikali Fits, Kariakoo, Dar es Salaam. It includes five colours of Loro Piana Body T-shirts, a lookbook photo, a black, white and red theme, product search and filters, saved finds, a shopping bag, demo checkout, and the Kali shopping assistant.
 
 All products, prices, sizes, delivery choices and orders are samples. The store does not collect payments or send real orders. The bag and saved finds stay in the shopper’s browser.
 
@@ -25,9 +25,9 @@ npm run build
 
 The build creates a dependency-free Cloudflare Worker at `dist/server/index.js`, with the storefront assets embedded. Vercel uses the original `public/` assets and the included server API adapter.
 
-## Connect Eddy to your OpenAI account
+## Connect Kali to your OpenAI account
 
-Eddy works immediately in clearly labelled sample mode. For live AI replies, copy `.env.example` to a local `.env` file and add your own key:
+Kali works immediately in clearly labelled sample mode. For live AI replies, copy `.env.example` to a local `.env` file and add your own key:
 
 ```text
 OPENAI_API_KEY=your-own-api-key
@@ -44,17 +44,6 @@ Deploy the complete extracted project folder, including `api/`, `worker/`, `scri
 
 The supplied `vercel.json` selects no frontend framework, runs `npm run build`, and serves `public/`. `api/eddy.mjs` is the included server adapter for the assistant. Add `OPENAI_API_KEY` in Vercel’s project environment settings and redeploy when you want live AI. Deploying only `public/` gives you the sample storefront but does not include the server API needed for live AI.
 
-## Product photos and metadata
+## Owner dashboard
 
-- `public/index.html` is the storefront page.
-- `public/style.css` controls the design and responsive layout.
-- `public/app.js` controls the shopping interactions.
-- `public/catalog.js` holds product names, categories, sample prices, sizes, colours and linked image metadata.
-- `public/assets/sources.json` records the online photo URLs and source provenance.
-- `public/assets/eddy.jpeg` is Eddy’s supplied photo.
-
-The product photos use direct online image URLs matched to each product’s item and colour metadata. They require an internet connection. The included sample product illustrations appear if an external image source is unavailable. External photos illustrate the sample catalog and do not establish stock, brand affiliation or a supplier relationship.
-
-To replace a product image, update the product’s image URL and metadata in `public/catalog.js`, then update its provenance entry in `public/assets/sources.json`. Replace sample prices, shipping fees, address details and store policies with confirmed business information before accepting real orders.
-
-OpenAI implementation reference: https://developers.openai.com/api/reference/resources/responses/methods/create
+Open /owner.html on Vercel. Set KALIKALI_OWNER as a sensitive production variable and connect private Blob storage with BLOB_READ_WRITE_TOKEN. The owner page edits the bundled T-shirt colours, sizes, prices and images. The default catalogue uses local illustrations. Anonymous activity counts cover visits per tab session, product views, adds to bag and demo checkouts. No payments are processed.
