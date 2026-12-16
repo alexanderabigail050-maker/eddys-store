@@ -41,3 +41,10 @@ body.entering{overflow:hidden}body.entering>:not(#intro){visibility:hidden}body.
 
 .product-photo:has(img[data-product^="body-"])>img{object-fit:cover}.product-category{line-height:1.4}#intro:focus{outline:none}
 .checkout-form [hidden]{display:none!important}.checkout-form .delivery-choice{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #ddd;border-radius:6px}.checkout-form .delivery-choice:has(:checked){border-color:#181818}.checkout-form input{font-size:16px;color:#161616}.bill-line,.receipt .bill-line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eee;text-align:left;font-size:13px}.bill-line b{white-space:nowrap}#order-error{color:#b51026;font-size:14px}.btn.whatsapp{color:white;background:#11623e;width:100%;margin-top:10px}.receipt .btn{width:100%;margin-top:10px}.receipt h2{font-size:24px;margin:20px 0}.chat-suggestions{flex-wrap:wrap;max-height:114px;flex-shrink:0}.chat-suggestions button{font-size:11px}.chat-suggestions button:first-child{background:#141414;color:white}.chat-product-link{white-space:normal}.chat-bubble{white-space:pre-line}#cart-summary:empty{display:none}
+.hero{position:relative;isolation:isolate}
+.satin{pointer-events:none;position:absolute;left:-12%;top:-12%;width:124%;height:124%;z-index:-2;opacity:.86;animation:drape 19s ease-in-out infinite alternate}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 36% 60% at var(--glow-x,17%) var(--glow-y,88%),#920f291f,transparent)}
+.hero-poster{box-shadow:0 18px 60px #0008,0 0 0 1px #ffffff26}
+@keyframes drape{from{transform:translate3d(-5%,3%,0) scale(1.04)}to{transform:translate3d(5%,-4%,0) scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.satin{animation:none}}
+[aria-busy=true]{cursor:progress;opacity:.6}
