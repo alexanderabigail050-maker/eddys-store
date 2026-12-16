@@ -4,7 +4,7 @@ const key=process.env.KALIKALI_OWNER;
 const sign=s=>createHmac('sha256',key).update(s).digest('hex');
 const day=t=>new Date(t+10800000).toISOString().slice(0,10);
 const failed=new Map();
-const file='catalog-v1.json';
+const file='catalog-v2.json';
 const validId=id=>typeof id==='string'&&/^[a-z0-9-]{1,45}$/.test(id);
 async function catalog(){
  const r=await get(file,{access:'private',useCache:false});
@@ -60,13 +60,34 @@ export default async function handler(req,res){
  const [,exp,mac]=req.headers.cookie?.match(/(?:^|; )__Host-kf=(\d+)\.([a-f0-9]{64})/)||[];
  if(!(Number(exp)>Date.now())||!timingSafeEqual(Buffer.from(mac),Buffer.from(sign(exp))))return send(401,{});
  if(action==='stats')return send(200,{days:await stats(),items:await catalog()});
- if(action!=='save'||!Array.isArray(items)||!items.length||items.length>30||JSON.stringify(items).length>3000000)return send(400,{});
+
+ if(action==='upload'){
+  const data=req.body.photo;
+  if(typeof data!=='string'||!data.startsWith('data:image/jpeg;base64,/9j/')||data.length>2600000)return send(400,{});
+  const path='uploads/'+randomUUID()+'.jpg';
+  await put(path,Buffer.from(data.split(',')[1],'base64'),{access:'private',contentType:'image/jpeg'});
+  return send(200,{image:'/api/photo?id='+path.slice(8,-4)});
+ }
+ if(action!=='save'||!Array.isArray(items)||!items.length||items.length>250)return send(400,{});
  const ids=new Set(),clean=[];
+ function secureUrl(url){
+  try{const u=new URL(url);return u.protocol==='https:'&&!u.username&&!u.password&&url.length<2048&&!/["<>\s]/.test(url)}catch{return false}
+ }
  for(const p of items){
-  const {id,name,color,price,sizes,image,colors}=p;
-  if(!validId(id)||id==='constructor'||ids.has(id)||typeof name!=='string'||!name.trim()||name.length>75||!/^[a-zA-Z -]{1,32}$/.test(color)||!Number.isSafeInteger(price)||price<1||price>1e9||!Array.isArray(sizes)||!sizes.length||sizes.length>12||sizes.some(s=>typeof s!=='string'||!/^[A-Za-z0-9-]{1,8}$/.test(s))||!Array.isArray(colors)||!/^#[0-9a-fA-F]{6}$/.test(colors[0])||typeof image!=='string'||!(/^(?:\/assets\/body-[a-z]+\.svg|data:image\/jpeg;base64,[a-zA-Z0-9+/=]+)$/.test(image)))return send(400,{});
+  const {id,name,color,price,sizes,image,colors,category,unit,description}=p;
+  if(!validId(id)||id==='constructor'||ids.has(id)||typeof name!=='string'||!name.trim()||name.length>75||
+   typeof color!=='string'||!/^[a-zA-Z0-9 /&.-]{1,40}$/.test(color)||!Number.isSafeInteger(price)||price<1||price>1e9||
+   !Array.isArray(sizes)||!sizes.length||sizes.length>30||sizes.some(s=>typeof s!=='string'||!/^[A-Za-z0-9 .-]{1,22}$/.test(s))||
+   !Array.isArray(colors)||!colors.length||colors.some(c=>typeof c!=='string'||!/^#[0-9a-fA-F]{6}$/.test(c))||
+   typeof image!=='string'||!(/^\/photos\/[a-z0-9-]+\.webp$/.test(image)||/^\/api\/photo\?id=[a-f0-9-]{36}$/.test(image)||secureUrl(image))||
+   !['T-shirts','Shirts','Bottoms','Outerwear','Footwear','Accessories','Other'].includes(category)||
+   !['bundle','pair','item'].includes(unit)||typeof description!=='string'||description.length>500)return send(400,{});
   ids.add(id);
-  clean.push({id,name,color,price,sizes,image,category:'T-shirts',colors:[colors[0]],description:color+' '+name+'. TSh '+price.toLocaleString('en-US')+' per bundle. Sizes '+sizes.join(', ')+'.'});
+  const row={id,name,color,price,sizes,image,category,unit,colors,description};
+  if(Number.isSafeInteger(p.oldPrice)&&p.oldPrice>price)row.oldPrice=p.oldPrice;
+  if(typeof p.tag==='string')row.tag=p.tag.slice(0,30);
+  if(secureUrl(p.source)&&secureUrl(p.fallbackImage))Object.assign(row,{source:p.source,provider:String(p.provider).slice(0,60),fallbackImage:p.fallbackImage});
+  clean.push(row);
  }
  await put(file,JSON.stringify(clean),{access:'private',allowOverwrite:true,contentType:'application/json'});
  return send(200,{items:clean});

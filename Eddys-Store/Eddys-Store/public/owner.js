@@ -30,7 +30,7 @@ function draw(){
  for(const item of [...items].sort((a,b)=>count(b.id,'view')-count(a.id,'view'))){
   const row=element($('rows'),'article','');element(row,'img','').src=item.image;
   const info=element(row,'div',item.name+' · '+item.color);
-  element(info,'div','TSh '+item.price.toLocaleString('en-US')+' / bundle');
+  element(info,'div','TSh '+item.price.toLocaleString('en-US')+' / '+item.unit+' · '+item.category);
   element(info,'small',count(item.id,'view')+' views · '+count(item.id,'bag')+' adds to bag');
   element(row,'button','Edit').onclick=()=>edit(item);
  }
@@ -43,7 +43,9 @@ $('login').onsubmit=async e=>{e.preventDefault();try{await api('login',{password
 $('out').onclick=async()=>{await api('logout');location.reload()};
 $('period').onchange=draw;$('refresh').onclick=refresh;$('add').onclick=()=>edit(null);
 function edit(item){
- editing=item;const base=item||items[0];
+ editing=item;const base=item||{name:'',price:'',colors:['#222222'],sizes:['One size'],category:'T-shirts',unit:'item',description:''};
+ $('editor').querySelector('h2').textContent=item?'Edit product':'Add product';
+ $('link').value='';$('category').value=base.category;$('unit').value=base.unit;$('desc').value=base.description;
  $('title').value=base.name;$('colour').value=item?.color||'';$('price').value=base.price;
  $('sizes').value=base.sizes.join(', ');$('hex').value=base.colors[0];$('photo').value='';
  $('error').textContent='';$('remove').hidden=!item||items.length===1;
@@ -63,9 +65,16 @@ $('editor').onsubmit=async e=>{
    const c=document.createElement('canvas'),ratio=Math.min(1,900/Math.max(source.width,source.height));
    c.width=source.width*ratio;c.height=source.height*ratio;c.getContext('2d').drawImage(source,0,0,c.width,c.height);image=c.toDataURL('image/jpeg',.82);
   }
-  if(!image)throw Error('Choose a photo for this colour.');
-  if(items.some(p=>p!==editing&&(p.colors[0]===$('hex').value||p.color.toLowerCase()===$('colour').value.trim().toLowerCase())))throw Error('Choose a distinct colour name and swatch.');
-  const item={id:editing?.id||crypto.randomUUID(),name:$('title').value.trim(),price:Number($('price').value),sizes:$('sizes').value.split(',').map(s=>s.trim()),color:$('colour').value.trim(),colors:[$('hex').value],image};
+  if($('photo').files.length)image=(await api('upload',{photo:image})).image;
+  else if($('link').value){
+   image=$('link').value.trim();
+   if(!image.startsWith('https://'))throw Error('Use an HTTPS link.');
+   const test=new Image();test.src=image;await test.decode().catch(()=>{throw Error('Photo could not load. Try a direct link or upload.')});
+  }
+  if(!image)throw Error('Choose a product photo.');
+  const item={...editing,category:$('category').value,unit:$('unit').value,description:$('desc').value.trim(),id:editing?.id||crypto.randomUUID(),name:$('title').value.trim(),price:Number($('price').value),sizes:$('sizes').value.split(',').map(s=>s.trim()),color:$('colour').value.trim(),colors:[$('hex').value],image};
+  if(item.image!==editing?.image){delete item.source;delete item.fallbackImage;delete item.provider}
+  if(editing&&editing.colors[0]===item.colors[0])item.colors=editing.colors;
   await save(editing?items.map(p=>p===editing?item:p):[...items,item]);
  }catch(err){$('error').textContent=err.message}finally{btn.disabled=false}
 };

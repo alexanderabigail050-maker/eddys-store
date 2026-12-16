@@ -1,6 +1,6 @@
 # Kalikali Fits
 
-The complete sample store for Kalikali Fits, Kariakoo, Dar es Salaam. It includes five colours of Loro Piana Body T-shirts, a lookbook photo, a black, white and red theme, product search and filters, saved finds, a shopping bag, demo checkout, and the Kali shopping assistant.
+The complete sample store for Kalikali Fits, Kariakoo, Dar es Salaam. It includes 32 styles including five colours of Loro Piana Body T-shirts, a lookbook photo, a black, white and red theme, product search and filters, saved finds, a shopping bag, demo checkout, and the Kali shopping assistant.
 
 All products, prices, sizes, delivery choices and orders are samples. The store does not collect payments or send real orders. The bag and saved finds stay in the shopper’s browser.
 
@@ -46,4 +46,4 @@ The supplied `vercel.json` selects no frontend framework, runs `npm run build`, 
 
 ## Owner dashboard
 
-Open /owner.html on Vercel. Set KALIKALI_OWNER as a sensitive production variable and connect private Blob storage with BLOB_READ_WRITE_TOKEN. The owner page edits the bundled T-shirt colours, sizes, prices and images. The default catalogue uses local illustrations. Anonymous activity counts cover visits per tab session, product views, adds to bag and demo checkouts. No payments are processed.
+Open /owner.html on Vercel. Set KALIKALI_OWNER as a sensitive production variable and connect private Blob storage with BLOB_READ_WRITE_TOKEN. The owner page adds, edits and removes products across categories. Each has a unit, price, sizes, colour and either an uploaded photo or an HTTPS image link. Web-optimised photos have online sources in public/catalog.js. The initial catalogue is replaced by the saved catalogue in catalog-v2.json after the first owner edit. Anonymous activity counts cover visits per tab session, product views, adds to bag and demo checkouts. No payments are processed.
